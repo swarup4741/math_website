@@ -6,6 +6,7 @@ import { Navbar } from './components/nav'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Footer from './components/footer'
+import { publishBlog } from './lib/blog-visibility'
 import { site } from './lib/seo'
 
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ export default function RootLayout({
     >
       <body className="site-body">
         <main className="site-shell">
-          <Navbar />
+          <Navbar showBlog={publishBlog} />
           {children}
           <Footer />
           <Analytics />

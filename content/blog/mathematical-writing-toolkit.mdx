@@ -1,0 +1,107 @@
+---
+title: "Mathematical writing toolkit"
+date: "2026-10-23"
+summary: "A private draft demonstrating equations, theorem and proof blocks, diagrams, code, tables, and references."
+tags: [mathematics, writing]
+draft: true
+---
+
+<Callout title="Your draft playground">
+
+This post is a writing reference, not a published article. It is visible in local development only. Edit it, or create your own post with `npm run blog:new -- "Your title"`.
+
+</Callout>
+
+## Inline and display mathematics
+
+Write inline mathematics between dollar signs, such as $H_1(S^1;\Z) \cong \Z$.
+Common number systems have shortcuts: $\N$, $\Z$, $\Q$, $\R$, and $\C$.
+
+Display mathematics goes between two pairs of dollar signs:
+
+$$
+\begin{aligned}
+(x+y)^2 &= x^2 + 2xy + y^2, \\
+\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} v &= v.
+\end{aligned}
+$$
+
+## Theorems, proofs, and equation references
+
+<Theorem id="triangular-sum" title="A sum of consecutive integers">
+
+For every positive integer $n$,
+
+<Equation id="sum-formula" math="\sum_{k=1}^{n} k = \frac{n(n+1)}{2}" />
+
+</Theorem>
+
+<Proof>
+
+Let $S = 1 + 2 + \cdots + n$. Writing the sum in reverse order and adding gives
+
+$$
+2S = (1+n) + (2+n-1) + \cdots + (n+1) = n(n+1).
+$$
+
+Divide both sides by $2$.
+
+</Proof>
+
+Refer back to [Theorem 1](#triangular-sum) or [Equation (1)](#sum-formula) with ordinary links. Statements and `Equation` components are numbered automatically, with separate counters. Set `number="2.1"` to supply your own number.
+
+<Definition title="Triangular number">
+
+The integer $T_n = n(n+1)/2$ is the $n$th triangular number.
+
+</Definition>
+
+<Remark>
+
+`Lemma`, `Proposition`, `Corollary`, and `Example` use the same style as `Theorem`. A `Remark` has no automatic number.
+
+</Remark>
+
+## Code and tables
+
+Fenced code blocks preserve formatting and include a copy button:
+
+```python
+def triangular_number(n):
+    return n * (n + 1) // 2
+
+print(triangular_number(10))
+```
+
+| $n$ | $T_n$ |
+| --- | --- |
+| $1$ | $1$ |
+| $2$ | $3$ |
+| $3$ | $6$ |
+
+## Figures and diagrams
+
+Place diagrams in `public/blog/` and use a descriptive caption and alternative text.
+
+<Figure src="/blog/circle-diagram.svg" alt="A circle with one marked vertex and an arrow indicating the single edge." caption="A cell decomposition of the circle with one vertex and one edge." width="600" height="260" />
+
+Standard Markdown images also work: `![Description](/blog/your-diagram.svg)`.
+
+## Footnotes and further reading
+
+Footnotes are useful for asides that should not interrupt an argument.[^notation]
+For a bibliography, use a normal numbered list with links or explicit anchors.
+
+1. [KaTeX supported functions](https://katex.org/docs/supported.html).
+2. [Markdown and MDX](https://mdxjs.com/docs/what-is-mdx/).
+
+[^notation]: Choose notation consistently and define it before use.
+
+<details>
+<summary>An optional calculation</summary>
+
+$$
+\sum_{k=1}^{10} k = \frac{10 \cdot 11}{2} = 55.
+$$
+
+</details>

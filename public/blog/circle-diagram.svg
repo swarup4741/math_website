@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260" role="img" aria-labelledby="title desc">
+  <title id="title">A cell decomposition of a circle</title>
+  <desc id="desc">A circle with one marked vertex v at its bottom and one oriented edge e.</desc>
+  <rect width="600" height="260" rx="8" fill="#fafaf9" />
+  <circle cx="300" cy="120" r="82" fill="none" stroke="#52524e" stroke-width="2" />
+  <path d="M 372 80 L 375 64 L 360 70" fill="none" stroke="#52524e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="300" cy="202" r="4" fill="#292927" />
+  <g fill="#52524e" font-family="Georgia, serif" font-size="20" font-style="italic">
+    <text x="295" y="235">v</text>
+    <text x="398" y="125">e</text>
+  </g>
+</svg>

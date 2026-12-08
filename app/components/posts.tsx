@@ -1,36 +1,24 @@
-// import Link from 'next/link'
-// import { formatDate, getBlogPosts } from 'app/blog/utils'
+import React from 'react'
+import Link from 'next/link'
+import type { PostSummary } from '../lib/blog'
+import { formatPostDate, publicationDay } from '../lib/blog-format'
 
-// export function BlogPosts() {
-//   let allBlogs = getBlogPosts()
-
-//   return (
-//     <div>
-//       {allBlogs
-//         .sort((a, b) => {
-//           if (
-//             new Date(a.metadata.publishedAt) > new Date(b.metadata.publishedAt)
-//           ) {
-//             return -1
-//           }
-//           return 1
-//         })
-//         .map((post) => (
-//           <Link
-//             key={post.slug}
-//             className="flex flex-col space-y-1 mb-4"
-//             href={`/blog/${post.slug}`}
-//           >
-//             <div className="w-full flex flex-col md:flex-row space-x-0 md:space-x-2">
-//               <p className="text-neutral-600 dark:text-neutral-400 w-[100px] tabular-nums">
-//                 {formatDate(post.metadata.publishedAt, false)}
-//               </p>
-//               <p className="text-neutral-900 dark:text-neutral-100 tracking-tight">
-//                 {post.metadata.title}
-//               </p>
-//             </div>
-//           </Link>
-//         ))}
-//     </div>
-//   )
-// }
+export function PostList({ posts }: { posts: PostSummary[] }) {
+  return (
+    <ol className="blog-list">
+      {posts.map(post => (
+        <li key={post.slug}>
+          <div className="post-list-meta">
+            <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+            <span>{post.readingTime} min read</span>
+            {post.draft && <span className="draft-label">Draft</span>}
+            {!post.draft && post.date > publicationDay() && <span className="draft-label">Scheduled</span>}
+          </div>
+          <h2><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
+          <p>{post.summary}</p>
+          {post.tags.length > 0 && <ul className="post-tags" aria-label="Topics">{post.tags.map(tag => <li key={tag}><Link href={`/blog?tag=${encodeURIComponent(tag)}`}>{tag}</Link></li>)}</ul>}
+        </li>
+      ))}
+    </ol>
+  )
+}

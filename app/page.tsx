@@ -46,7 +46,7 @@ export default function Page() {
             .
           </p>
           <p className="cv-line">
-            Here is my <Link href="https://drive.google.com/file/d/19Yv6ErDTNxy2VQkngVMHHphuyEMme0cG/view?usp=sharing" target="_blank">CV</Link>
+            Here is my <Link href="https://drive.google.com/file/d/1qriknp5yjERHb9Yh_M_ZqDagjNKu-EmO/view?usp=sharing" target="_blank">CV</Link>
           </p>
         </div>
       </div>

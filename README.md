@@ -63,3 +63,17 @@ After deploying SEO changes to Vercel:
 3. Check indexing and search performance reports after Google recrawls the pages. Sitemap submission and metadata improvements do not guarantee indexing or rankings.
 
 The sitemap omits modification dates rather than reporting a new content date on every build. If you add dates later, use actual dates of meaningful page updates.
+
+## Mathematical blog
+
+The blog is hidden on the public site. Preview it locally at `/blog` and write posts in `content/blog/` using Markdown or MDX.
+
+```bash
+npm run blog:new -- "My first mathematical post"
+npm run dev
+npm run blog:check
+```
+
+Read [the mathematical writing guide](docs/blog-writing.md) for equations, theorem and proof blocks, diagrams, references, drafts, and publishing through Vercel. When you're ready to launch the blog, set `publishBlog` to `true` in `app/lib/blog-visibility.ts` and deploy.
+
+This project uses npm and `package-lock.json` for reproducible installs.
